@@ -1,6 +1,6 @@
 ## Introduction
 
-GoonersApp is composed of several modules and borrows some of its clean architecture.
+GoonersApp is composed of several modules and has adopted some clean architecture.
  
 The Network, Database, and Data modules are the Data layer, the Domain module is the Domain layer, and the feature module is the Presentation layer.
 
@@ -32,7 +32,7 @@ data class BaseResponse<T>(
     /// Maybe 'code' or some other key-value will be added.
 )
 ```
-Therefore, we add the BaseResponse below and convert it to the type of data we actually want in handleApi. 
+Therefore, we add the BaseResponse class and convert it to the type of data we actually want in handleApi. 
 ``` kotlin
 suspend fun <T : Any> handleApi(
     execute: suspend () -> Response<BaseResponse<T>>
