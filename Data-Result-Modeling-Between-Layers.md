@@ -1,4 +1,4 @@
-## Introduction
+### Introduction
 
 GoonersApp is composed of several modules and has adopted some clean architecture.
  
@@ -24,7 +24,7 @@ sealed class NetworkResult<T> {
 }
 ```
 
-According to the server API specification, the json data received in the response is contained in a key value called 'result'.
+According to our server API specification, the json data received in the response is contained in a key value called 'result'.
 ``` kotlin
 @Serializable
 data class BaseResponse<T>(
