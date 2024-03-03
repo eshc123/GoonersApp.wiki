@@ -6,7 +6,7 @@ The Network, Database, and Data modules are the Data layer, the Domain module is
 
 This article summarizes the modeling (mapping) that occurs when exchanging data between each layer and module.
 
-<img src="https://github.com/eshc123/GoonersApp/assets/50227341/2479b6bb-d9f6-4001-9dc9-5a1fee06d4f1"  width="90%"/>
+<img src="https://github.com/eshc123/GoonersApp/assets/50227341/4b380a55-b9c3-4a00-96d5-27cbb6686aea"  width="90%"/>
 
 
 ### Network To Data
