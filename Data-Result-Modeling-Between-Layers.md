@@ -9,8 +9,9 @@ This article summarizes the modeling (mapping) that occurs when exchanging data 
 <img src="https://github.com/eshc123/GoonersApp/assets/50227341/4b380a55-b9c3-4a00-96d5-27cbb6686aea"  width="90%"/>
 
 
+**_This article is based on the following links_** : [https://proandroiddev.com/modeling-retrofit-responses-with-sealed-classes-and-coroutines-9d6302077dfe](https://proandroiddev.com/modeling-retrofit-responses-with-sealed-classes-and-coroutines-9d6302077dfe)
+
 ### Network To Data
-**_This section is based on the following links_** : [https://proandroiddev.com/modeling-retrofit-responses-with-sealed-classes-and-coroutines-9d6302077dfe](https://proandroiddev.com/modeling-retrofit-responses-with-sealed-classes-and-coroutines-9d6302077dfe)
 
 The Network module passes the API response received by Retrofit to the Data module.
 
@@ -136,5 +137,33 @@ suspend fun DatabaseResult<Unit>.onComplete(
 
 We've also added an extension function to DatabaseResult to easily handle success and failure.
 
-onComplete is used when we need to handle both successes and failures the same way.
+``fun onComplete`` is used when we need to handle both successes and failures the same way.
 
+### Data To Domain
+
+When passing from the data layer to the domain layer, it maps the NetworkResult and DatabaseResult received from the Network module and Database module to DataResult.
+
+```kotlin
+sealed class DataResult<T>  {
+    class Success<T>(val data : T) : DataResult<T>()
+    class Failure<T>(val code : Int, val message: String?) : DataResult<T>()
+}
+```
+
+```kotlin
+class MatchRepositoryImpl @Inject constructor(
+    private val matchNetworkDataSource: MatchNetworkDataSource
+) : MatchRepository {
+
+    override fun getMatchesBySeason(season : String): Flow<DataResult<List<Match>>> = flow {
+        emit(
+            matchNetworkDataSource.getMatchesBySeason(season).toDataResult {
+                it.map { remoteMatch ->
+                    remoteMatch.toModel()
+                }
+            }
+        )
+    }
+
+    ....
+}
