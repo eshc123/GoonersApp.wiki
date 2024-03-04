@@ -15,7 +15,7 @@ This article summarizes the modeling (mapping) that occurs when exchanging data 
 
 The Network module passes the API response received by Retrofit to the Data module.
 
-Create a NetworkResult Sealed Class and convert the exception that occurs when calling the API and the value or error received in the response to a NetworkResult.
+Create a ``NetworkResult`` Sealed Class and convert the exception that occurs when calling the API and the value or error received in the response to a ``NetworkResult``.
 
 ``` kotlin
 sealed class NetworkResult<T> {
@@ -25,7 +25,7 @@ sealed class NetworkResult<T> {
 }
 ```
 
-According to our server API specification, the json data received in the response is contained in a key value called 'result'.
+According to our server API specification, the json data received in the response is contained in a key value called ``result``.
 ``` kotlin
 @Serializable
 data class BaseResponse<T>(
@@ -33,7 +33,7 @@ data class BaseResponse<T>(
     /// Maybe 'code' or some other key-value will be added.
 )
 ```
-Therefore, we add the BaseResponse class and convert it to the type of data we actually want in handleApi. 
+Therefore, we add the ``BaseResponse`` class and convert it to the type of data we actually want in ``handleApi``. 
 ``` kotlin
 suspend fun <T : Any> handleApi(
     execute: suspend () -> Response<BaseResponse<T>>
@@ -54,7 +54,7 @@ suspend fun <T : Any> handleApi(
 }
 ```
 
-Through handleApi, we can receive NetworkResult in the form of Success, Error, and Exception and send it from DataSource(Network Module) to Data Module.
+Through handleApi, we can receive ``NetworkResult`` in the form of Success, Error, and Exception and send it from DataSource(Network Module) to Data Module.
 ``` kotlin
 const val TEAM_BASE_URL = "/apis/team"
 
@@ -81,7 +81,7 @@ class TeamNetworkDataSourceImpl @Inject constructor(
 
 ### Database To Data
 
-In the Database module, add a DatabaseResult, just like in the Network module.
+In the Database module, add a ``DatabaseResult``, just like in the Network module.
 
 ``` kotlin
 sealed class DatabaseResult<T> {
@@ -90,7 +90,7 @@ sealed class DatabaseResult<T> {
 }
 ```
 
-Unlike NetworkResult, there are only Success and Failure.
+Unlike ``NetworkResult``, there are only Success and Failure.
 
 Since there is no Http Status Code or Error Code, and only success or exception is returned through the try - catch statement, there are only two types of Success and Failure.
 
@@ -109,7 +109,7 @@ suspend fun <T : Any> handleDatabase(
 }
 ```
 
-The 'handleDatabase' method is supposed to access the Database and return a DatabaseResult.
+The ``handleDatabase`` method is supposed to access the Database and return a ``DatabaseResult``.
 
 ```kotlin
 suspend fun <T : Any> DatabaseResult<T>.onSuccess(
@@ -141,7 +141,7 @@ We've also added an extension function to DatabaseResult to easily handle succes
 
 ### Data To Domain
 
-When passing from the data layer to the domain layer, it maps the NetworkResult and DatabaseResult received from the Network module and Database module to DataResult.
+When passing from the data layer to the domain layer, it maps the ``NetworkResult`` and ``DatabaseResult`` received from the Network module and Database module to ``DataResult``.
 
 ```kotlin
 sealed class DataResult<T>  {
