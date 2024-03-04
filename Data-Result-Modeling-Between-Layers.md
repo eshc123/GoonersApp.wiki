@@ -77,3 +77,64 @@ class TeamNetworkDataSourceImpl @Inject constructor(
     }
 }
 ``` 
+
+### Database To Data
+
+In the Database module, add a DatabaseResult, just like in the Network module.
+
+``` kotlin
+sealed class DatabaseResult<T> {
+    class Success<T>(val data: T) : DatabaseResult<T>()
+    class Failure<T>: DatabaseResult<T>()
+}
+```
+
+Unlike NetworkResult, there are only Success and Failure.
+
+Since there is no Http Status Code or Error Code, and only success or exception is returned through the try - catch statement, there are only two types of Success and Failure.
+
+
+``` kotlin
+suspend fun <T : Any> handleDatabase(
+    execute: suspend () -> T?
+): DatabaseResult<T> {
+    return try {
+        execute().let {
+            if(it == null) DatabaseResult.Failure() else  DatabaseResult.Success(it)
+        }
+    } catch (e: Throwable) {
+        DatabaseResult.Failure()
+    }
+}
+```
+
+The 'handleDatabase' method is supposed to access the Database and return a DatabaseResult.
+
+```kotlin
+suspend fun <T : Any> DatabaseResult<T>.onSuccess(
+    executable: suspend (T) -> Unit
+): DatabaseResult<T> = apply {
+    if (this is DatabaseResult.Success<T>) {
+        executable(data)
+    }
+}
+
+suspend fun <T : Any> DatabaseResult<T>.onFailure(
+    executable: suspend () -> Unit
+): DatabaseResult<T> = apply {
+    if (this is DatabaseResult.Failure<T>) {
+        executable()
+    }
+}
+
+suspend fun DatabaseResult<Unit>.onComplete(
+    executable: suspend () -> Unit
+): DatabaseResult<Unit> = apply {
+    executable()
+}
+```
+
+We've also added an extension function to DatabaseResult to easily handle success and failure.
+
+onComplete is used when we need to handle both successes and failures the same way.
+
