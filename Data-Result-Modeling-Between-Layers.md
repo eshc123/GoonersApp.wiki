@@ -11,6 +11,11 @@ This article summarizes the modeling (mapping) that occurs when exchanging data 
 
 **_This article is based on the following links_** : [https://proandroiddev.com/modeling-retrofit-responses-with-sealed-classes-and-coroutines-9d6302077dfe](https://proandroiddev.com/modeling-retrofit-responses-with-sealed-classes-and-coroutines-9d6302077dfe)
 
+### Benefits of Modeling
+1. It is possible to return consistently structured responses for success, errors, and exception cases.
+2. It is possible to write more concisely by using it together with extension functions.
+3. It is easy to handle in the observer (ex. ViewModel).
+
 ### Network To Data
 
 The Network module passes the API response received by Retrofit to the Data module.
