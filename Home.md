@@ -2,7 +2,7 @@
 
 **Welcome to the GoonersApp wiki!**
 
-This wiki contains pages of technical content that we took notes on while developing GoonersApp and screens of App.
+This wiki contains pages of technical content that we took notes on while developing GoonersApp and screens of the App.
 
 ## Notes
 
